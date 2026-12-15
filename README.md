@@ -18,7 +18,21 @@ Improve this script by commits!
 ## Usage
 
 sudo ./apt-repair.sh
-Root access required! 
+Root access required!
+
+The script rewrites `/etc/apt/sources.list` to the Kali rolling repository.
+Before overwriting, the existing file is backed up to
+`sources.list.bak.<timestamp>` next to it. The Kali archive key is installed
+as a dearmored keyring and referenced with `signed-by=` (the deprecated
+`apt-key` command is no longer used).
+
+Prerequisites: `curl`, `gpg` and `apt-get`.
+
+On non-Kali systems the script refuses to run unless forced:
+
+```sh
+sudo ./apt-repair.sh --force
+```
 
 ## Contributing
 
